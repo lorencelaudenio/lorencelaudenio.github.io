@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lorence Laudenio — menu bar software for macOS</title>
-<meta name="description" content="Free macOS menu bar apps by Lorence Laudenio: Scope, a screen recorder with mouse-follow zoom for tutorials, and Battery Alarm, a low-battery sound alert at 20% charge.">
+<meta name="description" content="Free macOS menu bar apps by Lorence Laudenio: Scope, a screen recorder with a global record shortcut and activity-aware zoom for tutorials, and Battery Alarm, a low-battery sound alert at 20% charge.">
 <meta name="keywords" content="macOS menu bar app, free screen recorder mac, mac screen recording app, battery alarm mac, low battery alert macOS, Scope screen recorder, Lorence Laudenio">
 <meta name="author" content="Lorence Laudenio">
 <meta name="robots" content="index, follow">
@@ -37,7 +37,7 @@
       "name": "Scope",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "macOS",
-      "description": "Menu bar screen recorder for macOS with display selection, mouse-follow zoom, floating webcam, and H.264 export straight to your Desktop.",
+      "description": "Menu bar screen recorder for macOS with a global Command+Shift+R shortcut, activity-aware zoom, an expandable full-screen camera view, and H.264 export straight to your Desktop.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@type": "Person", "name": "Lorence Laudenio" },
       "url": "https://github.com/lorencelaudenio/scope",
@@ -706,17 +706,20 @@
           <p class="desc">Point, select, record. Scope waits in your menu bar until you need to capture your screen, then gets out of the way the second you're done — perfect for video tutorials, walkthroughs, and quick how-tos.</p>
           <p class="story">I built Scope for my own workflow: I record a lot of Google Sheets walkthroughs to share with teammates and clients, and I wanted something that would capture a clean, focused recording without a heavyweight app getting in the way. <strong>I still use it every week</strong> for exactly that.</p>
           <ul class="feat-list">
+            <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Global shortcut, ⌘⇧R</strong> — start or stop recording from any app, no need to hunt for the menu bar icon first.</span></li>
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Pick which screen to record</strong> — running dual monitors? Choose exactly which display to capture before you start, no mixing up screens.</span></li>
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>1280×720, H.264</strong> — encoded to keep files small without looking compressed, so recordings don't quietly eat your disk.</span></li>
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Auto-saved to your Desktop</strong> — every recording lands as an MP4 the moment you stop, no export step, no save dialog.</span></li>
-            <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Mouse-follow zoom</strong> — the recording smoothly zooms and pans to follow your cursor, so viewers' eyes go where yours do.</span></li>
-            <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Floating camera, zooms on hover</strong> — your webcam bubble sits over the screen and zooms in when you hover it, press Esc to snap back.</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Activity-aware zoom</strong> — the recording zooms in on clicks, mouse movement, highlighting, and typing, then eases back to full screen after a second of inactivity.</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Full-screen camera view</strong> — expand your floating webcam to a full 16:9 view with one button while recording; press Esc to snap back to the floating bubble.</span></li>
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Choose your mic</strong> — record with your Mac's built-in mic or switch to any external one you've got plugged in.</span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Upfront permissions</strong> — Scope asks for Screen Recording, Accessibility, camera, and microphone access right away, so it's ready the moment you hit record.</span></li>
           </ul>
           <div class="app-cta">
             <button class="btn btn-scope-solid" id="open-scope-demo" type="button">▶ Watch demo</button>
             <a class="btn btn-ghost" href="https://github.com/lorencelaudenio/scope" target="_blank" rel="noopener">View on GitHub</a>
             <span class="free-tag">FREE</span>
+            <span class="free-tag">v1.0</span>
             <span class="free-tag">TESTED ON MACOS MONTEREY</span>
           </div>
           <div class="app-meta">
@@ -724,6 +727,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M12 15l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
               Release notes &amp; downloads
             </a>
+            <span style="font-family:var(--mono); font-size:11.5px; color:var(--text-faint);">⌘⇧R to start/stop recording</span>
           </div>
         </div>
       </article>
