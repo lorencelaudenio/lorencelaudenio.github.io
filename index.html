@@ -4,7 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lorence Laudenio — menu bar software for macOS</title>
-<meta name="description" content="Small, free macOS menu bar apps by Lorence Laudenio: Scope, a screen recorder, and Battery Alarm, a charge-threshold notifier.">
+<meta name="description" content="Free macOS menu bar apps by Lorence Laudenio: Scope, a screen recorder with mouse-follow zoom for tutorials, and Battery Alarm, a low-battery sound alert at 20% charge.">
+<meta name="keywords" content="macOS menu bar app, free screen recorder mac, mac screen recording app, battery alarm mac, low battery alert macOS, Scope screen recorder, Lorence Laudenio">
+<meta name="author" content="Lorence Laudenio">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14151A">
+<link rel="canonical" href="https://lorencelaudenio.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lorence Laudenio">
+<meta property="og:title" content="Lorence Laudenio — Free macOS Menu Bar Apps">
+<meta property="og:description" content="Scope, a free macOS screen recorder built for tutorials, and Battery Alarm, a low-battery sound alert at 20% charge. Small tools that live in your menu bar.">
+<meta property="og:url" content="https://lorencelaudenio.com/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lorence Laudenio — Free macOS Menu Bar Apps">
+<meta name="twitter:description" content="Scope, a free macOS screen recorder built for tutorials, and Battery Alarm, a low-battery sound alert at 20% charge.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "Lorence Laudenio",
+      "url": "https://lorencelaudenio.com/",
+      "sameAs": ["https://github.com/lorencelaudenio"],
+      "email": "mailto:laudeniolorence@icloud.com"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Scope",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS",
+      "description": "Menu bar screen recorder for macOS with display selection, mouse-follow zoom, floating webcam, and H.264 export straight to your Desktop.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Lorence Laudenio" },
+      "url": "https://github.com/lorencelaudenio/scope",
+      "downloadUrl": "https://github.com/lorencelaudenio/scope/releases"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Battery Alarm",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS",
+      "description": "Menu bar utility for macOS that plays a sound alarm when battery charge drops to 20%.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Lorence Laudenio" },
+      "url": "https://github.com/lorencelaudenio/BatteryAlarm",
+      "downloadUrl": "https://github.com/lorencelaudenio/BatteryAlarm/releases"
+    }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -364,6 +417,17 @@
     color:var(--text-dim);
     margin:0 0 22px;
   }
+  .app-copy p.story{
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--text-dim);
+    margin:0 0 22px;
+    padding:14px 16px;
+    background:rgba(255,255,255,0.025);
+    border-left:2px solid var(--line);
+    border-radius:0 8px 8px 0;
+  }
+  .app-copy p.story strong{color:var(--text); font-weight:500;}
   .feat-list{
     list-style:none;
     margin:0 0 26px;
@@ -391,6 +455,27 @@
     padding:6px 10px;
     border-radius:999px;
   }
+  .app-meta{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--line-soft);
+  }
+  .release-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-dim);
+    text-decoration:none;
+    transition:color .15s ease;
+  }
+  .release-link:hover, .release-link:focus-visible{color:var(--text); outline:none;}
+  .release-link svg{width:13px; height:13px; flex:none;}
 
   /* Scope mock */
   .scope-frame{
@@ -529,6 +614,8 @@
     font-size:11.5px;
     color:var(--text-faint);
   }
+  footer a{color:var(--text-faint); text-decoration:none; transition:color .15s ease;}
+  footer a:hover, footer a:focus-visible{color:var(--text-dim); outline:none;}
 
   @media (max-width:820px){
     .hero{grid-template-columns:1fr; padding-top:70px;}
@@ -574,6 +661,10 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
             GitHub
           </a>
+          <a class="btn btn-ghost" href="mailto:laudeniolorence@icloud.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+            Email
+          </a>
           <a class="btn btn-coffee" href="https://buymeacoffee.com/lorencelaudenio" target="_blank" rel="noopener">
             ☕ Buy me a coffee
           </a>
@@ -611,8 +702,9 @@
         <div class="app-copy">
           <p class="eyebrow">Menu bar · Screen capture</p>
           <h3>Scope</h3>
-          <p class="kicker">Screen Recorder</p>
+          <p class="kicker">Free macOS Screen Recorder</p>
           <p class="desc">Point, select, record. Scope waits in your menu bar until you need to capture your screen, then gets out of the way the second you're done — perfect for video tutorials, walkthroughs, and quick how-tos.</p>
+          <p class="story">I built Scope for my own workflow: I record a lot of Google Sheets walkthroughs to share with teammates and clients, and I wanted something that would capture a clean, focused recording without a heavyweight app getting in the way. <strong>I still use it every week</strong> for exactly that.</p>
           <ul class="feat-list">
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>Pick which screen to record</strong> — running dual monitors? Choose exactly which display to capture before you start, no mixing up screens.</span></li>
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--scope)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><strong>1280×720, H.264</strong> — encoded to keep files small without looking compressed, so recordings don't quietly eat your disk.</span></li>
@@ -626,6 +718,12 @@
             <a class="btn btn-ghost" href="https://github.com/lorencelaudenio/scope" target="_blank" rel="noopener">View on GitHub</a>
             <span class="free-tag">FREE</span>
             <span class="free-tag">TESTED ON MACOS MONTEREY</span>
+          </div>
+          <div class="app-meta">
+            <a class="release-link" href="https://github.com/lorencelaudenio/scope/releases" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M12 15l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Release notes &amp; downloads
+            </a>
           </div>
         </div>
       </article>
@@ -650,8 +748,9 @@
         <div class="app-copy">
           <p class="eyebrow">Menu bar · Power</p>
           <h3>Battery Alarm</h3>
-          <p class="kicker">Low battery sound alarm</p>
+          <p class="kicker">Low Battery Sound Alarm for macOS</p>
           <p class="desc">Battery Alarm does one thing: it plays a sound the moment your charge drops to 20%, so you never look down to find your Mac already dying.</p>
+          <p class="story">This one's for me as much as anyone. <strong>I'm notorious for running my battery all the way to empty</strong> — I'll be deep in something, forget to plug in, and only notice when the screen's already fading to black. Battery Alarm exists so the sound catches me at 20%, while there's still time to grab a charger.</p>
           <ul class="feat-list">
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--batt)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Plays a sound alarm at 20% battery</li>
             <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="var(--batt)" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Lives quietly in your menu bar the rest of the time</li>
@@ -661,6 +760,12 @@
             <a class="btn btn-ghost" href="https://github.com/lorencelaudenio/BatteryAlarm" target="_blank" rel="noopener">View on GitHub</a>
             <span class="free-tag">FREE</span>
             <span class="free-tag">TESTED ON MACOS MONTEREY</span>
+          </div>
+          <div class="app-meta">
+            <a class="release-link" href="https://github.com/lorencelaudenio/BatteryAlarm/releases" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M12 15l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Release notes &amp; downloads
+            </a>
           </div>
         </div>
       </article>
@@ -672,12 +777,14 @@
       <p>Lorence Laudenio builds small, free macOS utilities. No accounts, no bloat — just tools that sit in your menu bar and do one thing well. If one of these saves you time, a coffee goes a long way.</p>
       <div class="about-links">
         <a class="btn btn-ghost" href="https://github.com/lorencelaudenio" target="_blank" rel="noopener">GitHub · @lorencelaudenio</a>
+        <a class="btn btn-ghost" href="mailto:laudeniolorence@icloud.com">laudeniolorence@icloud.com</a>
         <a class="btn btn-coffee" href="https://buymeacoffee.com/lorencelaudenio" target="_blank" rel="noopener">☕ Buy me a coffee</a>
       </div>
     </section>
 
     <footer>
       <span>© 2026 Lorence Laudenio</span>
+      <span><a href="mailto:laudeniolorence@icloud.com">laudeniolorence@icloud.com</a></span>
       <span>Scope · Battery Alarm</span>
     </footer>
   </main>
