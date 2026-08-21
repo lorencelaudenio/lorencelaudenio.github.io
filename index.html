@@ -90,6 +90,21 @@
     --mono: 'JetBrains Mono', monospace;
   }
 
+  [data-theme="light"]{
+    --bg: #F5F7F8;
+    --panel: #FFFFFF;
+    --panel-2: #E9EEF0;
+    --line: rgba(20,21,26,0.12);
+    --line-soft: rgba(20,21,26,0.07);
+    --text: #14151A;
+    --text-dim: #5B626B;
+    --text-faint: #818992;
+    --scope-soft: rgba(22,158,177,0.12);
+    --scope-line: rgba(22,158,177,0.4);
+    --batt-soft: rgba(38,163,72,0.12);
+    --batt-line: rgba(38,163,72,0.4);
+  }
+
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
@@ -102,6 +117,13 @@
     font-family:var(--body);
     -webkit-font-smoothing:antialiased;
     min-height:100vh;
+    transition:background .25s ease, color .25s ease;
+  }
+  [data-theme="light"] body{
+    background:
+      radial-gradient(1100px 600px at 12% -8%, rgba(95,211,227,0.14), transparent 60%),
+      radial-gradient(900px 500px at 88% 8%, rgba(124,217,146,0.1), transparent 55%),
+      var(--bg);
   }
   a{color:inherit;}
   img,svg{display:block;}
@@ -188,6 +210,10 @@
     min-width:74px;
     text-align:right;
   }
+  .theme-toggle{padding:5px 7px;}
+  .theme-toggle .icon-moon{display:none;}
+  [data-theme="light"] .theme-toggle .icon-sun{display:none;}
+  [data-theme="light"] .theme-toggle .icon-moon{display:block;}
 
   .rec-dot{
     width:6px;height:6px;border-radius:50%;
@@ -646,6 +672,10 @@
         <svg class="mb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="8" width="17" height="8" rx="2"/><rect x="20.5" y="10.5" width="2" height="3" fill="currentColor" stroke="none"/><rect x="4.3" y="9.8" width="11" height="4.4" rx="1" fill="currentColor" stroke="none" id="mb-batt-fill"/></svg>
         <span class="batt-pct" id="mb-batt-pct">82%</span>
       </button>
+      <button class="mb-item theme-toggle" id="theme-toggle" type="button" aria-label="Switch to day mode" aria-pressed="false" title="Switch to day mode">
+        <svg class="mb-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="mb-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg>
+      </button>
       <span class="mb-clock" id="mb-clock" aria-hidden="true">—</span>
     </div>
   </div>
@@ -804,6 +834,29 @@
   </div>
 
 <script>
+  // restore and control the day/night theme
+  (function(){
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+    var savedTheme = localStorage.getItem('theme');
+    var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+    function setTheme(theme){
+      var isLight = theme === 'light';
+      root.dataset.theme = isLight ? 'light' : 'dark';
+      toggle.setAttribute('aria-label', isLight ? 'Switch to night mode' : 'Switch to day mode');
+      toggle.setAttribute('aria-pressed', String(isLight));
+      toggle.title = isLight ? 'Switch to night mode' : 'Switch to day mode';
+    }
+
+    setTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
+    toggle.addEventListener('click', function(){
+      var nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', nextTheme);
+      setTheme(nextTheme);
+    });
+  })();
+
   // live menu-bar clock
   function tick(){
     var el = document.getElementById('mb-clock');
